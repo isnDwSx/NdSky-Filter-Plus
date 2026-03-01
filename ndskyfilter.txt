@@ -1,0 +1,59 @@
+[NdSky Filter Plus]
+! Title: NdSky Filter Plus
+! Description: 국내외 사이트 광고 차단 및 오차단 방지 필터
+! Version: 1.0.1
+! Last modified: 2026-3-1
+! Expires: 1 days 
+! Homepage: https://gist.github.com/당신의주소
+! --------------------------------------------------
+
+! [Section: 광고 네트워크 - 통계/분석/트래커]
+||mobon.net^
+||cauly.co.kr^
+||nasmedia.co.kr^
+||mezzomedia.co.kr^
+||widerplanet.com^
+||acecounter.com^
+||dable.io^
+||toastad.net^
+||google-analytics.com^
+||stat.naver.com^
+||log.daum.net^
+
+! [Section: 보안 - IP 스캐너 및 위협 차단]
+||log.pingdom.com^
+||hotjar.com^
+||logrocket.io^
+||sentry.io^
+||ip-api.com^
+||extreme-ip-lookup.com^
+||freegeoip.app^
+
+! [Section: 사이트 공통 - 범용 이미지 광고]
+##img[src*="banner"]
+##img[src*="ad-copy"]
+##div[class*="ad-box"]
+##div[id^="ad-canvas"]
+
+! [Section: 국내 포털 최적화]
+naver.com##.n_ad_group
+naver.com##.v-ad
+naver.com###NM_FA_RIGHT_P_BANNER
+daum.net##.wrap_ad
+daum.net##div[class*="ad_"]
+
+! [Section: 커뮤니티/뉴스 기사 광고]
+##.news-ad
+##.article-ad
+##aside[class*="sidebar"] .ad
+##a[href*="link.coupang.com"]
+
+! [Section: 뉴토끼 및 유사 웹툰/성인 사이트]
+||newtoki*.com##.banner-list
+||newtoki*.com##div[style*="background-color"]
+||newtoki*.com##a[href*="bet"]
+||newtoki*.com##a[href*="casino"]
+||newtoki*.com##a[href*="slot"]
+||newtoki*.com##a[href*="game"]
+! 팝업 방지 스크립트릿
+newtoki*.com#$#window.open = function(){ return null; };
