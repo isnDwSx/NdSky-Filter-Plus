@@ -48,7 +48,7 @@ daum.net##div[class*="ad_"]
 ##aside[class*="sidebar"] .ad
 ##a[href*="link.coupang.com"]
 
-! [Section: 뉴토끼 및 유사 웹툰/성인 사이트]
+! [Section: 뉴토끼 ]
 ||newtoki*.com##.banner-list
 ||newtoki*.com##div[style*="background-color"]
 ||newtoki*.com##a[href*="bet"]
