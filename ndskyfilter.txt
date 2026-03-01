@@ -4,7 +4,7 @@
 ! Version: 1.0.1
 ! Last modified: 2026-3-1
 ! Expires: 1 days 
-! Homepage: https://gist.github.com/당신의주소
+! Homepage: https://github.com/isnDwSx/NdSky-Filter-Plus
 ! --------------------------------------------------
 
 ! [Section: 광고 네트워크 - 통계/분석/트래커]
