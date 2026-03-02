@@ -1,7 +1,6 @@
-[NdSky Filter Plus]
 ! Title: NdSky Filter Plus
 ! Description: 국내외 사이트 광고 차단 및 오차단 방지 필터
-! Version: 1.0.1
+! Version: 1.0.4
 ! Last modified: 2026-3-1
 ! Expires: 1 days 
 ! Homepage: https://github.com/isnDwSx/NdSky-Filter-Plus
@@ -30,7 +29,6 @@
 ||freegeoip.app^
 
 ! [Section: 사이트 공통 - 범용 이미지 광고]
-##img[src*="banner"]
 ##img[src*="ad-copy"]
 ##div[class*="ad-box"]
 ##div[id^="ad-canvas"]
@@ -49,11 +47,42 @@ daum.net##div[class*="ad_"]
 ##a[href*="link.coupang.com"]
 
 ! [Section: 뉴토끼 ]
-||newtoki*.com##.banner-list
-||newtoki*.com##div[style*="background-color"]
-||newtoki*.com##a[href*="bet"]
-||newtoki*.com##a[href*="casino"]
-||newtoki*.com##a[href*="slot"]
-||newtoki*.com##a[href*="game"]
+newtoki*.com##.banner-list
+newtoki*.com##a[href*="bet"]
+newtoki*.com##a[href*="casino"]
+newtoki*.com##a[href*="slot"]
 ! 팝업 방지 스크립트릿
 newtoki*.com#$#window.open = function(){ return null; };
+##.ad, .ads, .ad-container, .banner-wrap, .ad-slot { height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: hidden !important; visibility: collapse !important; }
+
+! [Section: YouTube - 플레이어 및 홈 화면 최적화]
+! 유튜브 광고 슬롯의 부모 요소를 통째로 날려 빈 공간 제거
+youtube.com##ytd-ad-slot-renderer:remove()
+youtube.com##ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]):remove()
+youtube.com##.ytd-companion-slot-renderer:remove()
+! 영상 하단 빈 공간 방지
+youtube.com###player-ads:remove()
+
+! [Section: DC Inside - 갤러리 레이아웃 복구]
+! 광고 박스가 사라진 후 남는 회색 테두리와 여백 제거
+dcinside.com##.banner_box:remove()
+dcinside.com##div[id^="ads_"]:remove()
+dcinside.com##.bottom_ad_box:remove()
+! 게시글 사이 공백 제거
+dcinside.com##.view_comment:has(div[class*="ad_"]):style(margin-top: 0px !important;)
+
+! [Section: FM Korea (펨코) - 사이드바/하단 공백 제거]
+fmkorea.com##.ad-banner:remove()
+fmkorea.com##.bottom-fixed-ad:remove()
+! 사이드바 광고 제거 후 하단 위젯 바짝 붙이기
+fmkorea.com###right_sidebar .widget_box:has(a[href*="bet"]):remove()
+
+! [Section: Coupang - 쇼핑 레이아웃 정렬]
+! 추천 상품 광고 영역 제거 후 상품 리스트 자동 정렬
+||coupang.com/v2/banners/*
+coupang.com##.product-reco-container:remove()
+coupang.com##.sdp-ads-container:remove()
+
+! [Section: JS 스크립틀릿 - 동적 빈 공간 제거 (Advanced)]
+! 페이지 로딩 후 광고가 사라진 자리를 감지해서 삭제
+*#$#const removeEmpty = () => { document.querySelectorAll('.ad, [class*="ad-"], [id*="ad-"]').forEach(el => { if(el.offsetHeight === 0 || el.innerText.trim() === "") el.remove(); }); }; setTimeout(removeEmpty, 1000);
